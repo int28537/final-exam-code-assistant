@@ -1,0 +1,39 @@
+name: Bug 报告
+description: 报告 Skill 流程或脚本中实际复现的问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢你报告问题。请尽量填写以下信息，便于复现。
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 发生了什么？预期是什么？
+      placeholder: 例如：extract_questions.py 在遇到跨页表格时抛异常
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 如何稳定复现？涉及的文件或命令是什么？
+      placeholder: 1. 准备 docx ... 2. 运行 ... 3. 报错 ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 操作系统 / Python 版本 / Skill 版本
+      placeholder: Windows 10, Python 3.8.10, v1.0.0
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志
+      render: shell
+    validations:
+      required: false

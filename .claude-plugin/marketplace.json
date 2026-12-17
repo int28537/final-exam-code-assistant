@@ -1,0 +1,14 @@
+{
+  "name": "final-exam-code-assistant-marketplace",
+  "owner": {
+    "name": "final-exam-code-assistant contributors"
+  },
+  "plugins": [
+    {
+      "name": "final-exam-code-assistant",
+      "source": "./",
+      "description": "把 Word 题库转换成离线 Windows 绿色软件，复制题目按热键输出对应 Python 代码。",
+      "version": "1.0.0"
+    }
+  ]
+}

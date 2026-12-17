@@ -1,0 +1,17 @@
+{
+  "name": "final-exam-code-assistant",
+  "version": "1.0.0",
+  "description": "把 Word 题库转换成离线 Windows 绿色软件：复制题目按热键即可输出对应 Python 代码，兼容 Win7/8/10/11，无窗口、零痕迹。",
+  "author": {
+    "name": "final-exam-code-assistant contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "exam",
+    "offline",
+    "windows",
+    "python",
+    "portable",
+    "skill"
+  ]
+}
