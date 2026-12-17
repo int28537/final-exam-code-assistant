@@ -1,0 +1,53 @@
+name: Validate Skill
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+
+          skill = Path("SKILL.md")
+          if not skill.exists():
+              sys.exit("SKILL.md missing")
+          text = skill.read_text(encoding="utf-8")
+          if not text.startswith("---"):
+              sys.exit("SKILL.md missing frontmatter")
+          head = text.split("---", 2)[1]
+          for key in ("name", "description"):
+              if f"{key}:" not in head:
+                  sys.exit(f"frontmatter missing {key}")
+          name_line = next((l for l in head.splitlines() if l.startswith("name:")), "")
+          name = name_line.split(":", 1)[1].strip()
+          if name != "final-exam-code-assistant":
+              sys.exit(f"name mismatch: {name}")
+          lines = len(text.splitlines())
+          if lines > 500:
+              sys.exit(f"SKILL.md too long: {lines} lines")
+          print(f"OK: name={name}, lines={lines}")
+          PY
+      - name: Check referenced files exist
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, sys
+
+          text = Path("SKILL.md").read_text(encoding="utf-8")
+          refs = re.findall(r'`((?:scripts|references|assets)/[^`]+)`', text)
+          missing = [r for r in refs if not Path(r).exists()]
+          if missing:
+              sys.exit("Missing referenced files: " + ", ".join(missing))
+          print(f"OK: {len(refs)} referenced files exist")
+          PY
